@@ -1,0 +1,17 @@
+rootProject.name = "task_collab"
+
+include(
+        "configuration:microservice",
+        "domain-model",
+        "domain-usecase",
+        "entrypoints-reactive-web",
+        "data-jpa-repository",
+
+)
+
+// Mapeo de directorios reales (porque están anidados en 'domain/')
+project(":configuration:microservice").projectDir = file("configuration/microservice")
+project(":domain-model").projectDir               = file("domain/model")
+project(":domain-usecase").projectDir             = file("domain/usecase")
+project(":entrypoints-reactive-web").projectDir   = file("entrypoints/reactive-web")
+project(":data-jpa-repository").projectDir        = file("providers/data/jpa-repository")

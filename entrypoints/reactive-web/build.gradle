@@ -1,0 +1,22 @@
+configurations {
+    implementation {
+        exclude module: "spring-boot-starter-logging"
+    }
+}
+
+dependencies {
+    implementation project(':domain-model')
+    implementation project(':domain-usecase')
+    implementation("org.springframework.boot:spring-boot-starter-webflux")
+    annotationProcessor "org.projectlombok:lombok:1.18.34"
+    compileOnly 'org.projectlombok:lombok:1.18.32'
+    implementation "io.projectreactor:reactor-core"
+    implementation "com.fasterxml.jackson.core:jackson-databind"
+    implementation 'jakarta.validation:jakarta.validation-api:3.0.2'
+    implementation 'org.hibernate.validator:hibernate-validator:8.0.1.Final'
+    //implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+    testImplementation "org.springframework:spring-test"
+    testImplementation("org.springframework.boot:spring-boot-starter-test"
+    )
+}

@@ -1,0 +1,28 @@
+
+server:
+  port: 8443
+
+spring:
+  # Si quieres usar Flyway para migraciones, cámbialo a true y deja datasource JDBC.
+  flyway:
+    enabled: false
+    locations: classpath:db/migration
+
+  # R2DBC (conexión reactiva usada por tu app)
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: andrea08
+
+  # (Opcional) Solo si mantienes Flyway: deja datasource JDBC para que migre al arranque
+  # datasource:
+  #   url: jdbc:postgresql://localhost:5432/postgres
+  #   username: postgres
+  #   password: andrea08
+  #   driver-class-name: org.postgresql.Driver
+
+logging:
+  level:
+    # Logs útiles en stack reactivo
+    org.springframework.r2dbc.core: debug
+    io.r2dbc.postgresql: debug
